@@ -26,7 +26,7 @@ class Foo
 
 #### Underscore Character
 
-Underscores('_') are not allowed at any purpose in x2clr, except a couple of very restricted cases.
+Underscores('_') are not allowed at any purpose in x2clr, except a couple of very restricted uses.
 
 ##### Built-in Event Properties
 
