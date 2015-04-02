@@ -159,11 +159,11 @@ The backing private fields for auto-generated cell/event properties have undersc
 public class Foo : Cell
 {
     ...
-    private string bar_;
+    private string switch_;
     ...
-    public string Bar
+    public string Switch
     {
-        get { return bar_; }
+        get { return switch_; }
         ...
     ...
 }
