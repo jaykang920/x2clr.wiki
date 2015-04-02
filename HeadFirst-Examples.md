@@ -1,5 +1,3 @@
-## HeadFirst Examples
-
 We start with a very simple console application that replaces the lowercase letters of an input string with their uppercase counterparts.
 
 ```csharp
@@ -28,7 +26,7 @@ class HeadFirst0
 
 Yes, it's not so interesting. And getting it worse. we are told that this application should support separate-threaded capitalization and console output. Someone even say about client/server architecture service. Of course, we think it's crazy, but we decide to bring x2clr to meet the requirements.
 
-### Preparing Shared Knowledge
+## Preparing Shared Knowledge
 
 We write an x2 definition XML file and name it `HeadFirst.xml`. We define two events there: one for capitalization request with input message, and the other for response with result string. Please note that we simply focus on how to communicate (messages), not how to do (actions), writing definitions in this example.
 
@@ -48,7 +46,7 @@ Running x2clr xpiler on it gives us the C# source file `HeadFirst.cs`, and we ca
 
 It's usually a good idea to build the shared knowledge as a separate class library so that it can be referenced from multiple projects.
 
-### Partitioning Application Logic
+## Partitioning Application Logic
 
 We pick up two key tasks in the original application, and encapsulates them into two x2 cases.
 
@@ -82,7 +80,7 @@ public class OutputCase : Case
 
 Since x2 cases might run on any flow in any process, it is also a good idea to package them into a fine-grained set of class libraries for easy re-structuring.
 
-### Going Multithreaded
+## Going Multithreaded
 
 We re-write the application in x2 way.
 
@@ -137,5 +135,104 @@ Once we have built up an x2 application structure, it's quite easy to reconfigur
         ...
 ```
 
-### Going Client/Server
+## Going Client/Server
 
+### Capitalizer Server
+
+```csharp
+using System;
+
+using x2;
+using x2.Flows;
+using x2.Links.SocketLink;
+
+class HeadFirst3Server
+{
+    class CapitalizerServer : AsyncTcpServer
+    {
+        public CapitalizerServer() : base("CapitalizerServer") { }
+
+        protected override void SetUp()
+        {
+            base.SetUp();
+            EventFactory.Register<CapitalizeReq>();
+            new CapitalizeResp().Bind(Send);
+            Listen(6789);
+        }
+    }
+
+    public static void Main()
+    {
+        Hub.Instance
+            .Attach(new SingleThreadedFlow()
+                .Add(new CapitalizerCase())
+                .Add(new CapitalizerServer()));
+
+        using (var flows = new Hub.Flows())
+        {
+            flows.StartUp();
+
+            while (true)
+            {
+                string message = Console.ReadLine();
+                if (message == "quit")
+                {
+                    break;
+                }
+            }
+        }
+    }
+}
+```
+
+### Capitalizer Client
+
+```csharp
+using System;
+
+using x2;
+using x2.Flows;
+using x2.Links.SocketLink;
+
+class HeadFirst3Client
+{
+    class CapitalizerClient : AsyncTcpClient
+    {
+        public CapitalizerClient() : base("CapitalizerClient") { }
+
+        protected override void SetUp()
+        {
+            base.SetUp();
+            EventFactory.Register<CapitalizeResp>();
+            new CapitalizeReq().Bind(Send);
+            Connect("127.0.0.1", 6789);
+        }
+    }
+
+    public static void Main()
+    {
+        Hub.Instance
+            .Attach(new SingleThreadedFlow()
+                .Add(new OutputCase())
+                .Add(new CapitalizerClient()));
+
+        using (var flows = new Hub.Flows())
+        {
+            flows.StartUp();
+
+            while (true)
+            {
+                string message = Console.ReadLine();
+                if (message == "quit")
+                {
+                    break;
+                }
+                else
+                {
+                    new CapitalizeReq { Message = message }.Post();
+                }
+            }
+        }
+    }
+}
+```
