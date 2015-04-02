@@ -124,7 +124,7 @@ class HeadFirst1
 
 This new application seems to work the same as the original one. But it effectively runs the capitalization and output tasks in a separate thread.
 
-Once we have built up an x2 application structure, it's quite easy to reconfigure its threading model or distribution topology. For example, the following modification will introduce another thread to separate the console output task from the capitalization task:
+Once we have built up an x2 application structure, it's quite easy to reconfigure its threading model or distribution topology, without modifying the case logic. For example, the following trivial change will introduce another thread to separate the console output task from the capitalization task:
 
 ```csharp
     public static void Main()
@@ -136,4 +136,6 @@ Once we have built up an x2 application structure, it's quite easy to reconfigur
                 .Add(new OutputCase()));
         ...
 ```
+
+### Going Client/Server
 
