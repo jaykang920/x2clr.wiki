@@ -8,7 +8,7 @@ Use 4 spaces, instead of a tab, to indent. This is the default setting of recent
 
 #### Line length
 
-Avoid code or comment line longer than 80 characters.
+Avoid code or comment line exceeding 80-column width.
 Seems a bit old tradition, but it helps when you work with two or more code windows on a wide display.
 
 #### Opening Curly Braces
