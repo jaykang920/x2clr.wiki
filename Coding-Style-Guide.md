@@ -2,9 +2,115 @@
 
 ### Coding Conventions
 
+#### Indentation
+
+Use 4 spaces, instead of a tab, to indent. This is the default setting of recent versions of Visual Studio.
+
+#### Line length
+
+Avoid code or comment line longer than 80 characters.
+Seems a bit old tradition, but it helps when you work with two or more code windows on a wide display.
+
+#### Opening Curly Braces
+
+```csharp
+class Foo
+{
+    void Bar()
+    {
+        if (true)
+        {
+            ...
+        }
+        ...
+    }
+}
+```
+
+Open your curly brace at a new line, except the following cases:
+
+##### Anonymous methods
+```csharp
+timer.Tick += delegate (object sender, EventArgs e) {
+    ...
+};
+```
+
+##### Anonymous types
+```csharp
+void Method()
+{
+    var obj = new {
+        // ...
+    };
+}
+```
+
+##### Object/collection initializers
+```csharp
+void Method()
+{
+    MyObject obj = new MyObject {
+        // ... 
+    };
+}
+```
+
+##### Lambda expressions
+```csharp
+delegate U Func<T, U>(T t);
+void Method()
+{
+    Func<int, int> ret = x => {
+        return x + 1;
+    };
+}
+```
+
+##### Single-line blocks
+Avoid single-line statements without curly braces.
+```
+if (true) return;  // Bad!
+
+if (true)
+    return;  // Bad!
+
+if (true)
+{
+    return;  // OK
+}
+
+if (true) { return; }  // OK
+
+int Foo { get { return foo; } }  // OK
+```
+
+#### Spaces
+
+* One space between keywords and opening brackets
+* No space between method(type) name and opening brackets
+* No space between brackets and inner content
+* Spaces around binary operators and curly braces
+* One space after, but no space before commas
+
+```csharp
+class Foo<T, U> : ICcomparable<T>
+{
+    void Bar(int a, int b)
+    {
+        Quz(a + b);
+
+        for (int i = 0; i < b; ++i)
+        {
+            ...
+        }
+    }
+}
+```
+
 ### Naming Guidelines
 
-The naming (including capitalization) style of x2clr basically conforms to 
+The naming (including capitalization) style basically conforms to 
 [Microsoft .NET Framework Naming Guidelines](https://msdn.microsoft.com/en-us/library/ms229002(v=vs.110).aspx), except several additions and modifications. The following rules override the Microsoft naming guidelines:
 
 #### Non-public Member Fields
@@ -26,11 +132,11 @@ class Foo
 
 #### Underscore Character
 
-Underscores('_') are not allowed at any purpose in x2clr, except a couple of very restricted uses.
+Underscores('_') are not allowed at any purpose, except a couple of very restricted uses.
 
 ##### Built-in Event Properties
 
-A few built-in instance properties of `x2.Event` are distinguished from custom auto-generated properties by their underscore prefix.
+A few built-in instance properties of `x2.Event` have underscore prefix, so that they do not conflict with custom auto-generated properties.
 
 ```csharp
 public class Event : Cell
