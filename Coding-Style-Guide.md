@@ -14,15 +14,18 @@ Seems a bit old tradition, but it helps when you work with two or more code wind
 #### Opening Curly Braces
 
 ```csharp
-class Foo
+namespace Namespace1.Namespace2
 {
-    void Bar()
+    class Foo
     {
-        if (true)
+        void Bar()
         {
+            if (true)
+            {
+                ...
+            }
             ...
         }
-        ...
     }
 }
 ```
