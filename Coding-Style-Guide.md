@@ -89,7 +89,7 @@ int Foo { get { return foo; } }  // OK
 
 * One space between keywords and opening brackets
 * No space between method(type) name and opening brackets
-* No space between brackets and inner content
+* No space between brackets and their inner content
 * Spaces around binary operators and curly braces
 * One space after, but no space before commas
 
