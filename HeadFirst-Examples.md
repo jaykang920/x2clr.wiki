@@ -88,14 +88,13 @@ We re-write the application in x2 way.
 using System;
 
 using x2;
-using x2.Flows;
 
 class HeadFirst1
 {
     public static void Main()
     {
         Hub.Instance
-            .Attach(new SingleThreadedFlow()
+            .Attach(new SingleThreadFlow()
                 .Add(new CapitalizerCase())
                 .Add(new OutputCase()));
 
@@ -128,9 +127,9 @@ Once we have built up an x2 application structure, it's quite easy to reconfigur
     public static void Main()
     {
         Hub.Instance
-            .Attach(new SingleThreadedFlow("CapitalizerFlow")
+            .Attach(new SingleThreadFlow("CapitalizerFlow")
                 .Add(new CapitalizerCase()))
-            .Attach(new SingleThreadedFlow("OutputFlow")
+            .Attach(new SingleThreadFlow("OutputFlow")
                 .Add(new OutputCase()));
         ...
 ```
@@ -143,8 +142,6 @@ Once we have built up an x2 application structure, it's quite easy to reconfigur
 using System;
 
 using x2;
-using x2.Flows;
-using x2.Links.SocketLink;
 
 class HeadFirst3Server
 {
@@ -164,7 +161,7 @@ class HeadFirst3Server
     public static void Main()
     {
         Hub.Instance
-            .Attach(new SingleThreadedFlow()
+            .Attach(new SingleThreadFlow()
                 .Add(new CapitalizerCase())
                 .Add(new CapitalizerServer()));
 
@@ -191,8 +188,6 @@ class HeadFirst3Server
 using System;
 
 using x2;
-using x2.Flows;
-using x2.Links.SocketLink;
 
 class HeadFirst3Client
 {
@@ -212,7 +207,7 @@ class HeadFirst3Client
     public static void Main()
     {
         Hub.Instance
-            .Attach(new SingleThreadedFlow()
+            .Attach(new SingleThreadFlow()
                 .Add(new OutputCase())
                 .Add(new CapitalizerClient()));
 
