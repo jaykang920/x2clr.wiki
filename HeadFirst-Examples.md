@@ -98,10 +98,8 @@ class HeadFirst1
                 .Add(new CapitalizerCase())
                 .Add(new OutputCase()));
 
-        using (var flows = new Hub.Flows())
+        using (new Hub.Flows().StartUp())
         {
-            flows.StartUp();
-
             while (true)
             {
                 string message = Console.ReadLine();
@@ -165,10 +163,8 @@ class HeadFirst3Server
                 .Add(new CapitalizerCase())
                 .Add(new CapitalizerServer()));
 
-        using (var flows = new Hub.Flows())
+        using (new Hub.Flows().StartUp())
         {
-            flows.StartUp();
-
             while (true)
             {
                 string message = Console.ReadLine();
@@ -211,10 +207,8 @@ class HeadFirst3Client
                 .Add(new OutputCase())
                 .Add(new CapitalizerClient()));
 
-        using (var flows = new Hub.Flows())
+        using (new Hub.Flows().StartUp())
         {
-            flows.StartUp();
-
             while (true)
             {
                 string message = Console.ReadLine();
