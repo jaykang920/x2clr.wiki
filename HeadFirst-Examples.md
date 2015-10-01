@@ -53,7 +53,7 @@ Now we define actions that works on the above messages. We pick up two key tasks
 ```csharp
 public class CapitalizerCase : Case
 {
-    protected override void SetUp()
+    protected override void Setup()
     {
         new CapitalizeReq().Bind(req => {
             new CapitalizeResp {
@@ -69,7 +69,7 @@ public class CapitalizerCase : Case
 ```csharp
 public class OutputCase : Case
 {
-    protected override void SetUp()
+    protected override void Setup()
     {
         new CapitalizeResp().Bind(e => Console.WriteLine(e.Result));
     }
@@ -98,7 +98,7 @@ class HeadFirst1
                 .Add(new CapitalizerCase())
                 .Add(new OutputCase()));
 
-        using (new Hub.Flows().StartUp())
+        using (new Hub.Flows().Startup())
         {
             while (true)
             {
@@ -147,9 +147,9 @@ class HeadFirst3Server
     {
         public CapitalizerServer() : base("CapitalizerServer") { }
 
-        protected override void SetUp()
+        protected override void Setup()
         {
-            base.SetUp();
+            base.Setup();
             EventFactory.Register<CapitalizeReq>();
             new CapitalizeResp().Bind(Send);
             Listen(6789);
@@ -163,7 +163,7 @@ class HeadFirst3Server
                 .Add(new CapitalizerCase())
                 .Add(new CapitalizerServer()));
 
-        using (new Hub.Flows().StartUp())
+        using (new Hub.Flows().Startup())
         {
             while (true)
             {
@@ -191,9 +191,9 @@ class HeadFirst3Client
     {
         public CapitalizerClient() : base("CapitalizerClient") { }
 
-        protected override void SetUp()
+        protected override void Setup()
         {
-            base.SetUp();
+            base.Setup();
             EventFactory.Register<CapitalizeResp>();
             new CapitalizeReq().Bind(Send);
             Connect("127.0.0.1", 6789);
@@ -207,7 +207,7 @@ class HeadFirst3Client
                 .Add(new OutputCase())
                 .Add(new CapitalizerClient()));
 
-        using (new Hub.Flows().StartUp())
+        using (new Hub.Flows().Startup())
         {
             while (true)
             {
