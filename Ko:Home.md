@@ -1,10 +1,10 @@
-## Documentation
+## 문서
 
-### Getting Started
+### 시작하기
 
 * [[HeadFirst Examples]]
 
-## Miscellaneous
+## 기타
 
 * [[Coding Style Guide]]
 
