@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-* [[HelloWorld Examples]]
+* [[HelloWorld Example]]
 
 ## Miscellaneous
 
