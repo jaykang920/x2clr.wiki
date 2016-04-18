@@ -1,11 +1,9 @@
-## Documentation
+# x2clr Wiki
 
-### Getting Started
+## Getting Started
 
-* [[HeadFirst Examples]]
+* [[HelloWorld Examples]]
 
 ## Miscellaneous
 
 * [[Coding Style Guide]]
-
-
