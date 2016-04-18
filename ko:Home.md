@@ -1,11 +1,13 @@
-## 문서
+# x2clr 위키 홈
+
+## 프로그래머 가이드
 
 ### 시작하기
 
-* [[HeadFirst Examples]]
+* [[HelloWorld 예제|ko:HelloWorld Example]]
 
-## 기타
+## 개발자 가이드
 
-* [[Coding Style Guide]]
+* [[C# 코딩 스타일 가이드|Coding Style Guide]]
 
 
