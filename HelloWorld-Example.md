@@ -54,7 +54,7 @@ It's usually a good idea to build the shared knowledge as a separate class libra
 
 ## Partitioning Application Logic
 
-Now we define actions that works on the above messages. We pick up two key tasks in the original application, and encapsulates them into respective x2 cases.
+Now we define actions that works on the above messages. We pick up two key tasks in the original application, and encapsulate them into respective x2 cases.
 
 ```csharp
 public class HelloCase : Case
