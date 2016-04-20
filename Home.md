@@ -1,8 +1,18 @@
 # x2clr Wiki
 
-## Getting Started
+## x2
+
+In order to make full use of x2clr, you need to understand the fundamental concepts and ideas of [x2](https://github.com/jaykang920/x2). At least, you should be familiar with basic x2 concepts such as cell, event, hub, flow, and link.
+
+## Tutorials and Guide
+
+### Headfirst Drive
 
 * [[HelloWorld Example]]
+
+### Tutorials
+
+* [[Hub and Flows]]
 
 ## Miscellaneous
 
