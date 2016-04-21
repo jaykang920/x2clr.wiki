@@ -13,6 +13,7 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 ### Basic Guide
 
 * [[Hub and Flows]]
+* [[Creating and Posting Events]]
 
 ### Advanced Guide
 
