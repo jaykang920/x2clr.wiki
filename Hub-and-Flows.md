@@ -20,7 +20,7 @@ The following code snippet shows how to create two flow instances, attach them t
     Hub.Shutdown();  // shut down attached flows
 ```
 
-If there is no need to separate the startup and shutdown parts, you can just take advantage of the `Hub.Flows` utility object to use `using` block around it to automate shutdown call on block exit.
+If there is no need to separate the startup and shutdown parts, you can just take advantage of the `Hub.Flows` utility object to use a `using` block around it to automate shutdown call on block exit.
 
 ```csharp
     ...
