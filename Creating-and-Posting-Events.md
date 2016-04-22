@@ -13,7 +13,7 @@ You can create a new instance of any event using the object allocation statement
     };
 ```
 
-### 허브에 이벤트 포스팅 하기
+### Posting Events
 
 You can post up an event to the hub, with the `Post()` static method of the `Hub` class.
 
