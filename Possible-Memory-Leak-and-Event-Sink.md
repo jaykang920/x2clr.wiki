@@ -42,4 +42,4 @@ public class MyClass : EventSink
 
 The `Case` abstract class that you might use as a base of your business logic already inherits from `EventSink` class, and all the handler bindings referencing a case object will be automatically removed when its holding flow stops.
 
-However, if you need to write another object that receives and handles events in your application, you should be aware this kind of memory leak possibility, and consider subclassing `EventSink` and securing `Dispose()` method call.
+However, if you need to write another object that receives and handles events in your application, you should be aware of the possibility of this kind of memory leak, and consider subclassing `EventSink` and securing `Dispose()` method call.
