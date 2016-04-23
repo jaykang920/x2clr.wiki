@@ -27,9 +27,9 @@ Just like the case of event posting, event extension methods are provided to sup
     new Event().Bind(OnEvnet);
 ```
 
-The `Flow` class has a thread-static property `CurrentFlow` that identifies the flow executing the current thread. That's why you can simple call `Flow.Bind()` static method to register a binding to the current flow.
+The `Flow` class has a thread-static property `CurrentFlow` that identifies the flow executing the current thread. That's why you can simply call `Flow.Bind()` static method to register a binding to the current flow.
 
-In order to remove a previously registered binding, you can simple call `Unbind` methods instead of `Bind`.
+In order to remove a previously installed binding, you just call `Unbind` methods instead of `Bind`.
 
 ```csharp
     Flow.Unbind(new Event(), OnEvent);  // or new Event().Unbind(OnEvnet);
