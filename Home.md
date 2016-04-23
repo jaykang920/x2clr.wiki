@@ -2,7 +2,7 @@
 
 ## x2
 
-In order to make full use of x2clr, you need to understand the fundamental concepts and ideas of [x2](https://github.com/jaykang920/x2). At least, you should be familiar with basic x2 concepts such as cell, event, hub, flow, and link.
+In order to make full use of x2clr, you need to understand the fundamental concepts and ideas of [x2](https://github.com/jaykang920/x2). At least, you should be familiar with basic x2 concepts such as cell, event, hub, flow, case and link.
 
 ## Tutorials and Guide
 
