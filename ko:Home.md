@@ -2,7 +2,7 @@
 
 ## x2
 
-x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/x2)의 바탕이 되는 개념과 아이디어 들을 이해해야 합니다. 최소한 셀, 이벤트, 허브, 플로우, 링크와 같은 기본적인 x2 개념들에는 익숙해야 합니다.
+x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/x2)의 바탕이 되는 개념과 아이디어 들을 이해해야 합니다. 최소한 셀, 이벤트, 허브, 플로우, 케이스, 링크와 같은 기본적인 x2 개념들에는 익숙해야 합니다.
 
 ## 튜토리얼 및 가이드
 
@@ -11,6 +11,8 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 * [[HelloWorld 예제|ko:HelloWorld Example]]
 
 ### 기초 가이드
+
+#### 응용 프로그램 구성
 
 * [[허브와 플로우|ko:Hubs and Flows]]
 * [[이벤트의 생성과 포스팅|ko:Creating and Posting Events]]
