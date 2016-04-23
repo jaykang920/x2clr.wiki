@@ -16,6 +16,7 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 * [[Creating and Posting Events]]
 * [[Event Handler Binding]]
 * [[Possible Memory Leak and Event Sink]]
+* [[Capturing Log Messages]]
 
 ### Advanced Guide
 
