@@ -14,7 +14,7 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 
 * [[허브와 플로우|ko:Hubs and Flows]]
 * [[이벤트의 생성과 포스팅|ko:Creating and Posting Events]]
-* [[이벤트-핸들러 바인딩|ko:Event-Handler Binding]]
+* [[이벤트 핸들러 바인딩|ko:Event Handler Binding]]
 
 ### 고급 가이드
 
