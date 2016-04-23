@@ -29,7 +29,7 @@ x2clr에서 각각의 플로우는 자신만의 이벤트-핸들러 바인딩 �
 
 `Flow` 클래스는 현재 스레드를 실행 중인 플로우를 식별할 수 있는 `CurrentFlow`라는 스레드 로컬 속성을 갖고 있습니다. 우리가 현재 플로우에 바인딩을 추가하기 위해 단순히 `Flow.Bind()` 정적 메소드를 사용할 수 있는 것은 이 때문입니다.
 
-이미 등록된 바인딩을 제거하기 위해서는 단순히 `Bind` 대신 `Unbind` 메소드를 사용하면 됩니다.
+이미 등록된 바인딩을 제거하기 위해서는 단지 `Bind` 대신 `Unbind` 메소드를 사용하면 됩니다.
 
 ```csharp
     Flow.Unbind(new Event(), OnEvent);  // or new Event().Unbind(OnEvnet);
