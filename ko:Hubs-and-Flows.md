@@ -46,3 +46,34 @@ x2clr은 `EventBasedFlow`의 하위 클래스로 스레딩 모델에 따라 다�
 * `ThreadlessFlow` : 자체적인 실행 스레드 없음. 주로 처리 논리가 주 스레드에서 실행될 것을 요구하는 GUI 프로그램이나 게임 클라이언트 같은 응용 프로그램에 x2clr을 끼워 넣기위해 사용됨
 
 여러분은 이 내장 플로우 클래스들을 직접 사용하거나, 이들을 상속 받는 자신만의 플로우 클래스를 만들 수도 있습니다. 하지만 플로우 클래스를 상속 받는 것은 기존 클래스들이 지원하지 않는 새로운 동작이 필요한 경우로 한정하는 것이 좋습니다. 단순히 응용 프로그램 논리를 추가하기 위해서라면 플로우를 상속 받는 것보다 `Case`들을 구성해 기본 플로우에 추가하는 것이 더 좋은 방법입니다.
+
+### 케이스
+
+보통 여러분 자신의 응용 프로그램 논리를 작성하기 위해 다음과 같이 `Case` 클래스를 상속 받아 `Setup`과 `Teardown` 두 개의 메소드를 오버라아드 해 초기화와 종료 코드를 추가합니다.
+
+```csharp
+public class MyCase : Case
+{
+    protected override void Setup()
+    {
+        // 필요한 초기화, 특히 시작 이벤트-핸들러 바인딩
+    }
+
+    protected override void Teardown()
+    {
+        // 이벤트-핸들러 언바인딩 이외의 다른 종료 코드가 필요한 경우 작성
+    }
+}
+```
+
+일단 사용할 케이스들이 준비되면, 다음과 같이 허브에 붙는 플로우에 추가할 수 있습니다.
+
+```csharp
+    Hub.Instance
+        .Attach(new SingleThreadFlow()
+            .Add(new MyCase())  // 메소드 호출 체인을 지원하기 위해 Flow 인스턴스 리턴
+            .Add(new OtherCase()))
+        .Attach(new MultiThreadFlow());
+
+    ...
+```
