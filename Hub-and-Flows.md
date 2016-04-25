@@ -46,3 +46,34 @@ x2clr provides the following three subtypes of `EventBasedFlow`, according to th
 * `ThreadlessFlow` : No own execution thread. Mainly used to embed x2clr into an application which demands that the logic processing must occur in its main thread (like a GUI program or a game client).
 
 You may use these builtin flow classes directly, or you may write your own flows that inherit from them. But you would better restrict your flow subclassing to the cases that you need some behaviors that are not supported by existing flows. Simply adding application logic, it is a better idea to configure `Cases` subclasses and add them to basic flows, than to extend existing flows.
+
+### Case
+
+Usually, writing your own application logic begins with subclassing the `Case` class and overriding the methods `Setup()` and `Teardown()` to define startup/cleanup routines, respectively.
+
+```csharp
+public class MyCase : Case
+{
+    protected override void Setup()
+    {
+        // Initialization code, especially initial event-handler binding
+    }
+
+    protected override void Teardown()
+    {
+        // Cleanup code, except event-handler unbinding, if required
+    }
+}
+```
+
+Once you got the cases you need, you can add them to any flow attached to the hub.
+
+```csharp
+    Hub.Instance
+        .Attach(new SingleThreadFlow()
+            .Add(new MyCase())  // returns Flow instance for method call chaining
+            .Add(new OtherCase()))
+        .Attach(new MultiThreadFlow());
+
+    ...
+```
