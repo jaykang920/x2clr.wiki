@@ -34,3 +34,30 @@ In order to remove a previously installed binding, you just call `Unbind` method
 ```csharp
     Flow.Unbind(new Event(), OnEvent);  // or new Event().Unbind(OnEvnet);
 ```
+
+### Event Hierarchy and Handler Binding
+
+When event handlers are selected for an event, the inheritance hierarchy of the event is reverse-scanned to find handler bindings for each event.
+
+```xml
+<x2>
+    <event name="Foo" id="1">
+    </event>
+    <event name="Bar" id="1" base="Foo">
+    </event>
+</x2>
+```
+
+```csharp
+        new Foo().Bind(OnFoo);
+        new Bar().Bind(OnBar);
+    ...
+
+    void OnFoo(Foo e) { ... }
+    void OnBar(Bar e) { ... }
+```
+
+In the above example, `Bar` event inherits from `Foo` event and both events have handler bindings. Handling 'Foo' event instance, only `OnFoo` handler is called. Handling `Bar` event instance, both `OnBar` and `OnFoo` handlers are called.
+
+In the first example, the handler `OnEvent` could receive all the events since the `Event` class is the common base class for all custom event types.
+
