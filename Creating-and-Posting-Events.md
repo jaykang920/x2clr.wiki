@@ -38,3 +38,5 @@ For convenience reason, x2clr also provides an event extension method to support
     }.Post();
     ...
 ```
+
+Since the `Hub` class is a singleton and posting events is thread-safe, you may interact with x2clr at any point of your application simply by posting events.
