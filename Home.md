@@ -17,7 +17,7 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 * [[Event Handler Binding]]
 * [[Possible Memory Leak and Event Sink]]
 * [[Registering Retrievable Events]]
-* [[TCP Client Server]]
+* [[TCP Socket Client Server]]
 * [[Capturing Log Messages]]
 
 ### Advanced Guide
