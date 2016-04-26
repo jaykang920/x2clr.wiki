@@ -22,6 +22,9 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 
 ### Advanced Guide
 
+* [[Time Flow and Heartbeat Event]]
+* [[Coroutine]]
+
 ## Miscellaneous
 
 * [[Coding Style Guide]]
