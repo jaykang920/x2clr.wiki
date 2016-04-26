@@ -140,6 +140,6 @@ public class EchoClient
 }
 ```
 
-When a text string input is ready at the console, the main thread creates a new `EchoReq` event and posts it up to the hub. The client case receives the `EchoReq` event and sends it to the server. When a `EchoResp` event arrives from the server, the client case posts the response event to the hub. Now the `EchoResp` event is available to handle.
+When a text string input is ready at the console, the main thread creates a new `EchoReq` event and posts it up to the hub. The client case receives the `EchoReq` event and sends it to the server. When a `EchoResp` event arrives from the server, the client case posts the response event to the hub. Now the `EchoResp` event is available for local handlers.
 
 
