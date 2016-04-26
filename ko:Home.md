@@ -22,6 +22,9 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 
 ### 고급 가이드
 
+* [[타임 플로우와 하트비트 이벤트|ko:Time Flow and Heartbeat Event]]
+* [[코루틴|ko:Coroutine]]
+
 ## 기타
 
 * [[C# 코딩 스타일 가이드|ko:Coding Style Guide]]
