@@ -6,10 +6,10 @@ x2clr의 내장 링크 중 TCP 소켓 클라이언트/서버를 작성하기 위
 
 * TCP 서버 케이스
  * `AsyncTcpServer`: SocketAsyncEventArgs 패턴을 사용하는 TCP 소켓 서버 케이스. 가능한 경우 항상 사용
- * `TcpServer`: Begin/End 패턴을 사용하는 TCP 소켓 서버 케이스. AsyncTcpServer를 사용할 수 없는 경우에 사용
+ * `TcpServer`: Begin/End 패턴을 사용하는 TCP 소켓 서버 케이스. `AsyncTcpServer`를 사용할 수 없는 경우에 사용
 * TCP 클라이언트 케이스
  * `AsyncTcpClient`: SocketAsyncEventArgs 패턴을 사용하는 TCP 소켓 클라이언트 케이스. 가능한 경우 항상 사용
- * `TcpClient`: Begin/End 패턴을 사용하는 TCP 소켓 클라이언트 케이스. AsyncTcpClient를 사용할 수 없는 경우에 사용
+ * `TcpClient`: Begin/End 패턴을 사용하는 TCP 소켓 클라이언트 케이스. `AsyncTcpClient`를 사용할 수 없는 경우에 사용
 
 위의 클래스들은 모두 `Case`로부터 상속 받는 케이스 링크이므로, 여러분이 원하는 대로 임의의 플로우에 추가해 쓸 수 있습니다.
 
