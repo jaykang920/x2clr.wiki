@@ -34,3 +34,49 @@ x2clr에서 각각의 플로우는 자신만의 이벤트-핸들러 바인딩 �
 ```csharp
     Flow.Unbind(new Event(), OnEvent);  // or new Event().Unbind(OnEvnet);
 ```
+
+### 이벤트 계층 구조와 핸들러 바인딩
+
+어떤 이벤트에 대해 바인딩 된 핸들러들이 실행될 때에는 이벤트의 상속 계층 구조를 거슬러 올라가며 바인딩 된 핸들러들이 모두 실행됩니다.
+
+```xml
+<x2>
+    <event name="Foo" id="1">
+    </event>
+    <event name="Bar" id="1" base="Foo">
+    </event>
+</x2>
+```
+
+```csharp
+        new Foo().Bind(OnFoo);
+        new Bar().Bind(OnBar);
+    ...
+
+    void OnFoo(Foo e) { ... }
+    void OnBar(Bar e) { ... }
+```
+
+예를 들어 위의 예제와 같이 `Foo` 이벤트를 상속 받는 `Bar` 이벤트가 있고 각각에 대한 핸들러가 바인딩 되어 있다면, `Foo` 이벤트 인스턴스가 처리될 때에는 `OnFoo`만이 호출되지만 `Bar` 이벤트 인스턴스가 처리될 때에는 `OnBar`와 `OnFoo`가 모두 호출됩니다.
+
+처음에 살펴본 예제에서 `Event`는 모든 이벤트의 상위 클래스이기 때문에 `Event`에 대한 핸들러를 바인딩하면 모든 이벤트를 수신할 수 있었습니다.
+
+### 정교한 이벤트 디스패칭
+
+x2clr에서는 이벤트의 하나 이상의 특정 속성이 정확히 원하는 값일 때에만 이벤트 핸들러가 호출되도록 바인딩할 수 있습니다. 예를 들어, 아래와 같은 경우에는 `Bar` 속성의 값이 정확히 1인 `Foo` 이벤트에 대해서만 `OnFoo` 핸들러가 호출되며, `Bar` 속성이 설정되지 않거나 1이 아닌 값으로 설정된 경우에는 호출되지 않습니다.
+
+```xml
+<x2>
+    <event name="Foo" id="1">
+        <property name="Bar" type="int32"/>
+    </event>
+</x2>
+```
+
+```csharp
+        new Foo { Bar = 1 }.Bind(OnFoo);
+    ...
+
+    void OnFoo(Foo e) { ... }
+```
+
