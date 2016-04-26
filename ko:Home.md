@@ -17,7 +17,7 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 * [[이벤트 핸들러 바인딩|ko:Event Handler Binding]]
 * [[잠재적 메모리 누수와 이벤트 싱크|ko:Possible Memory Leak and Event Sink]]
 * [[복원할 이벤트 등록하기|ko:Registering Retrievable Events]]
-* [[TCP 클라이언트 서버|ko:TCP Client Server]]
+* [[TCP 소켓 클라이언트 서버|ko:TCP Socket Client Server]]
 * [[로그 메시지 출력|ko:Capturing Log Messages]]
 
 ### 고급 가이드
