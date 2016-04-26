@@ -61,3 +61,23 @@ In the above example, `Bar` event inherits from `Foo` event and both events have
 
 In the first example, the handler `OnEvent` could receive all the events since the `Event` class is the common base class for all custom event types.
 
+### Precise Event Dispatching
+
+In x2clr, you may have a handler binding that would be called exactly when some event properties match desired values. In the example below, `OnFoo` handler is called on a `Foo` event whose `Bar` property value is exactly 1. The handler is not called on a `Foo` event if its `Bar` property value is not 1.
+
+```xml
+<x2>
+    <event name="Foo" id="1">
+        <property name="Bar" type="int32"/>
+    </event>
+</x2>
+```
+
+```csharp
+        new Foo { Bar = 1 }.Bind(OnFoo);
+    ...
+
+    void OnFoo(Foo e) { ... }
+```
+
+
