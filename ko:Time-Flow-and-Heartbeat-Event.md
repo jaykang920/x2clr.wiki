@@ -43,7 +43,8 @@
     TimeFlow.Default.ReserveRepetition(new MyEvent(), new TimeSpan(0, 0, 10));
 
     // 지금으로부터 1분 후, 그리고 그로부터 매 10초마다 MyEvent 예약
-    TimeFlow.Default.ReserveRepetition(new MyEvent(), DateTime.UtcNow.AddMinutes(1), new TimeSpan(0, 0, 10));
+    TimeFlow.Default.ReserveRepetition(new MyEvent(),
+        DateTime.UtcNow.AddMinutes(1), new TimeSpan(0, 0, 10));
 ```
 
 이벤트 반복 예약을 취소하기 위해서는 동일한 이벤트를 인자로 `CancelRepetition`을 호출하면 됩니다.
