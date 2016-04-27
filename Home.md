@@ -19,9 +19,6 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 * [[Registering Retrievable Events]]
 * [[TCP Socket Client Server]]
 * [[Capturing Log Messages]]
-
-### Advanced Guide
-
 * [[Time Flow and Heartbeat Event]]
 * [[Coroutine]]
 
