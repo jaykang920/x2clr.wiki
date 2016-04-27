@@ -19,9 +19,6 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 * [[복원할 이벤트 등록하기|ko:Registering Retrievable Events]]
 * [[TCP 소켓 클라이언트 서버|ko:TCP Socket Client Server]]
 * [[로그 메시지 출력|ko:Capturing Log Messages]]
-
-### 고급 가이드
-
 * [[타임 플로우와 하트비트 이벤트|ko:Time Flow and Heartbeat Event]]
 * [[코루틴|ko:Coroutine]]
 
