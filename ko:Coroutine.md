@@ -38,7 +38,7 @@ public class MyCase : Case
 
 ### 이벤트 대기
 
-핸들러 실행 중에 특정 이벤트가 발생할 때까지 기다리고자 할 때는 `WaitForSingleEvent`를 사용할 수 있습니다.
+핸들러 실행 중에 특정 이벤트가 발생할 때까지 기다리고자 할 때는 `WaitForSingleEvent`를 사용할 수 있습니다. 아래 예제의 이벤트 핸들러는 코루틴을 사용하지 않았다면 두 개로 분리될 수 밖에 없었을 것입니다.
 
 ```csharp
 using System.Collections;
