@@ -2,6 +2,34 @@
 
 ### Writing Event Handlers
 
+x2clr event handlers are treated as .NET framework delegates. When you use an instance method as a event handler, the method does not have to be `public`. You neither have to type-case the event argument of a handler, since it can be the same type as what you bind your handler with. The following example shows a custom case with an instance method handling `Foo` events.
+
+```xml
+<x2>
+    <event name="Foo" id="1">
+        <property name="Bar" type="int32"/>
+    </event>
+</x2>
+```
+
+```csharp
+public class MyCase : Case
+{
+    protected override void Setup()
+    {
+        new Foo().Bind(OnFoo);
+    }
+
+    void OnFoo(Foo e)
+    {
+        // Do not change e.Bar here!
+        ...
+    }
+}
+```
+
+An event handler should not change the properties of the event passed in. When an event is posted to the hub, all the flows attached to the hub share its reference, and there is no way to tell when the event will be processed in each flow. Once an event is posted to the hub, you should treat it as an immutable object. For example, let's say that one event was queued into two separate flows and one of the flows made a change to a specific property of the event. When the other flow is ready to handle the event, we cannot be sure whether the property has a value before or after the change.
+
 ### Binding Event Handlers
 
 In x2clr, each flow manages its own map of event-hander bindings. In order to do something meaningful upon the events that is fed to a flow, you need to add some event-handler bindings within the execution context of the flow. Although x2clr encourages frequent handler binding/unbinding on precisely configured target events, you can still rely on the old traditional approach with global event handler switching on event types.
