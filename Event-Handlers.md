@@ -1,4 +1,8 @@
-## Event Handler Binding
+## Event Handlers
+
+### Writing Event Handlers
+
+### Binding Event Handlers
 
 In x2clr, each flow manages its own map of event-hander bindings. In order to do something meaningful upon the events that is fed to a flow, you need to add some event-handler bindings within the execution context of the flow. Although x2clr encourages frequent handler binding/unbinding on precisely configured target events, you can still rely on the old traditional approach with global event handler switching on event types.
 
@@ -77,7 +81,9 @@ In x2clr, you may have a handler binding that would be called exactly when some 
         new Foo { Bar = 1 }.Bind(OnFoo);
     ...
 
-    void OnFoo(Foo e) { ... }
+    void OnFoo(Foo e)
+    {
+        // e.Bar == 1
+        ...
+    }
 ```
-
-
