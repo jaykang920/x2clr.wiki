@@ -2,7 +2,7 @@
 
 ### Writing Event Handlers
 
-x2clr event handlers are internally .NET framework delegates. When you use an instance method as a event handler, the method does not have to be `public`. You neither have to type-case the event argument of a handler, since it can be the same type as what you bind your handler with. The following example shows a custom case with an instance method handling `Foo` events.
+x2clr event handlers are internally .NET framework delegates. When you use an instance method as a event handler, the method does not have to be `public`. You neither have to type-cast the event argument of a handler, since it can be the same type as what you bind your handler with. The following example shows a custom case with an instance method handling `Foo` events.
 
 ```xml
 <x2>
