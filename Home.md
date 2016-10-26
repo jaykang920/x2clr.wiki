@@ -24,4 +24,5 @@ In order to make full use of x2clr, you need to understand the fundamental conce
 
 ## Miscellaneous
 
+* [Definition Style Guide](https://github.com/jaykang920/x2/wiki/Definition-Style-Guide)
 * [[Coding Style Guide]]
