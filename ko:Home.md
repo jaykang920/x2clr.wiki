@@ -24,5 +24,7 @@ x2clr을 충분히 활용하기 위해서는 [x2](https://github.com/jaykang920/
 
 ## 기타
 
+### 스타일 가이드
+
 * [XML 정의 스타일 가이드](https://github.com/jaykang920/x2/wiki/Definition-Style-Guide)
 * [[C# 코딩 스타일 가이드|ko:Coding Style Guide]]
