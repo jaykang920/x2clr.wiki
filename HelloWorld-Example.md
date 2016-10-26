@@ -140,6 +140,10 @@ Once we have built up an x2 application structure, it's quite easy to reconfigur
 
 ## Going Client/Server
 
+Now it is not so difficult to distribute the application execution through a client/server topology. Please note that the logic cases remain unchanged, while we re-write the other part of the code supporting communication.
+
+More detailed discussion can be found in [[TCP Socket Client Server]].
+
 ### Hello Server
 
 ```csharp
