@@ -28,7 +28,7 @@ public class MyCase : Case
     IEnumerator OnMyEvent(Coroutine coroutine, MyEvent e)
     {
         // 지금
-        yield return new WaitForSeconds(coroutine, 10);
+        yield return coroutine.WaitForSeconds(10);
         // 10초 후
     }
 }
@@ -56,10 +56,10 @@ public class MyCase : Case
     {
         // 지금
 
-        yield return new WaitForSingleEvent(coroutine, new MyOtherEvent());
+        yield return coroutine.WaitForSingleEvent(new MyOtherEvent());
 
         // MyOtherEvent가 포스팅 된 후, 또는 타임아웃 시간이 경과했을 때
-        var result = coroutine.Context as MyOtherEvent;
+        var result = coroutine.Result as MyOtherEvent;
         if ((object)result != null)
         {
             // result는 발생한 MyOtherEvent 인스턴스
@@ -94,12 +94,12 @@ public class MyCase : Case
     {
         // 지금
 
-        yield return new WaitForSingleResponse(coroutine,
+        yield return coroutine.WaitForSingleResponse(
             new MyReq(),
             new MyResp());
 
         // MyResp가 포스팅 된 후, 또는 타임아웃 시간이 경과했을 때
-        var result = coroutine.Context as MyResp;
+        var result = coroutine.Result as MyResp;
         if ((object)result != null)
         {
             // result는 발생한 MyResp 인스턴스
