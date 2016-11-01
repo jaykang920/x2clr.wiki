@@ -82,7 +82,7 @@ Once you got the cases you need, you can add them to any flow attached to the hu
 
 When you call the `Hub.Startup()` method after initially configuring flows and cases, the `Startup()` method of each flow is called in the order of attachment. Builtin flows have their own `Startup()` methods, normally implemented as the following sequence:
 
-1. `protected void Setup()` method of the flow is called. If you overrode that method in your subclass of `Flow`, the overridden method is called. In this case, you must ensure the proper initialization of base classes by calling `base.Setup()`.
+1. `protected void Setup()` method of the flow is called.
 2. `protected void Setup()` method of each case is called in the order of addition. If you overrode that method in your subclass of `Case`, the overridden method is called.
 3. Initialization of execution context (such as starting threads) is performed according to the type of flow.
 4. A `FlowStart` event is put into the flow's event queue.
@@ -90,7 +90,7 @@ When you call the `Hub.Startup()` method after initially configuring flows and c
 
 In the above sequence, there are three methods you may override to initialize your application logic:
 
-1. `protected void Setup()` of `Flow` (you should call `base.Setup()` in this case)
+1. `protected void Setup()` of `Flow`
 2. `protected void Setup()` of `Case`
 3. `protected void OnStart()` of `Flow`
 
@@ -102,13 +102,13 @@ When you call the `Hub.Shutdown()` method to terminate, the `Shutdown()` method 
 2. Before the event processing routine of the flow terminates, it receives the above `FlowStop` as its last event, and the `protected void OnStop()` method of `Flow` is called on this event.
 3. Termination of execution context (such as stopping threads) is performed according to the type of flow.
 4. `protected void Teardown()` method of each case is called in the reverse order of addition. If you overrode that method in your subclass of `Case`, the overridden method is called.
-5. `protected void Teardown()` method of the flow is called. If you overrode that method in your subclass of `Flow`, the overridden method is called. In this case, you must ensure the proper termination of base classes by calling `base.Teardown()`.
+5. `protected void Teardown()` method of the flow is called.
 
 In the above sequence, there are three methods you may override to terminate your application logic:
 
 1. `protected void OnStop()` of `Flow`
 2. `protected void Teardown()` of `Case`
-3. `protected void Teardown()` of `Flow` (you should call `base.Teardown()` in this case)
+3. `protected void Teardown()` of `Flow`
 
 1 is called in the flow's own execution context, while 2 and 3 are called usually in the main thread. Since subclassing `Case` is preferred over subclassing `Flow`, you will mostly use 2.
 
