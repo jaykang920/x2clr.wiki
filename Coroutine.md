@@ -28,7 +28,7 @@ public class MyCase : Case
     IEnumerator OnMyEvent(Coroutine coroutine, MyEvent e)
     {
         // now
-        yield return new WaitForSeconds(coroutine, 10);
+        yield return coroutine.WaitForSeconds(10);
         // 10 seconds later
     }
 }
@@ -56,10 +56,10 @@ public class MyCase : Case
     {
         // now
 
-        yield return new WaitForSingleEvent(coroutine, new MyOtherEvent());
+        yield return coroutine.WaitForSingleEvent(new MyOtherEvent());
 
         // On MyOtherEvent posted, or timeout occurred
-        var result = coroutine.Context as MyOtherEvent;
+        var result = coroutine.Result as MyOtherEvent;
         if ((object)result != null)
         {
             // result is the MyOtherEvent instance posted
@@ -94,12 +94,12 @@ public class MyCase : Case
     {
         // now
 
-        yield return new WaitForSingleResponse(coroutine,
+        yield return coroutine.WaitForSingleResponse(
             new MyReq(),
             new MyResp());
 
         // On MyResp posted, or timeout occurred
-        var result = coroutine.Context as MyResp;
+        var result = coroutine.Result as MyResp;
         if ((object)result != null)
         {
             // result is the MyResp instance posted
