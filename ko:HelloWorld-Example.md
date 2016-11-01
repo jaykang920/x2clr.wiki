@@ -159,7 +159,6 @@ class HelloWorld3Server
 
         protected override void Setup()
         {
-            base.Setup();
             EventFactory.Register<HelloReq>();
             new HelloResp().Bind(Send);
             Listen(6789);
@@ -203,7 +202,6 @@ class HelloWorld3Client
 
         protected override void Setup()
         {
-            base.Setup();
             EventFactory.Register<HelloResp>();
             new HelloReq().Bind(Send);
             Connect("127.0.0.1", 6789);
