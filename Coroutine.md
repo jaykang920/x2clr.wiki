@@ -72,7 +72,7 @@ public class MyCase : Case
 }
 ```
 
-Now when the control reaches the `yield` statement of the event handler `OnMyEvent`, it starts to wait for another event `MyOtherEvent` being posted. As said before, the execution thread doesn't block and continues to invoke next handlers. When the desired `MyOtherEvent` is posted or the timeout occurs, the control returns to the next line of the `yield` statement. You can see that it is possible to check for timeout and acquire the resultant event instance through the `Context` property of the `Coroutine` object.
+Now when the control reaches the `yield` statement of the event handler `OnMyEvent`, it starts to wait for another event `MyOtherEvent` being posted. As said before, the execution thread doesn't block and continues to invoke next handlers. When the desired `MyOtherEvent` is posted or the timeout occurs, the control returns to the next line of the `yield` statement. You can see that it is possible to check for timeout and acquire the resultant event instance through the `Result` property of the `Coroutine` object.
 
 ### Posting Requests and Waiting for Responses
 
@@ -112,4 +112,4 @@ public class MyCase : Case
 }
 ```
 
-`WaitForSingleResponse` simply posts the request event when it starts to wait. Due to the nature of x2clr, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Context` property of the `Coroutine` object. 
+`WaitForSingleResponse` simply posts the request event when it starts to wait. Due to the nature of x2clr, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Result` property of the `Coroutine` object. 
